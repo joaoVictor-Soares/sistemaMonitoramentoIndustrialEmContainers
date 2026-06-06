@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres-sensor
+    environment:
+      POSTGRES_DB: sensores_db
+      POSTGRES_USER: user_db
+      POSTGRES_PASSWORD: pass_sensor
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-dados:/var/lib/postgresql/data
+
+  monitoramento-service:
+    build: ./monitoramento
+    container_name: monitoramento-service
+    environment:
+      DB_HOST: postgres
+      DB_NAME: sensores_db
+      DB_USER: user_db
+      DB_PASSWORD: pass_sensor
+      SENSOR_URL: http://sensores:5001
+    ports:
+      - "5002:5002"
+
+  sensor-service:
+    build: ./sensor
+    container_name: sensores
+    ports:
+      - "5001:5001"
+
+volumes:
+  postgres-dados:
