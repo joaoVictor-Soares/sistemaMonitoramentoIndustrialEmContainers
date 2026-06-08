@@ -1,6 +1,3 @@
-/* ==========================================================================
-   1. CONFIGURAÇÕES GLOBAIS (RESET E TEMA INDUSTRIAL ESCURO)
-   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -9,8 +6,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #0f172a; /* Azul escuro quase preto (Slate 900) */
-    color: #f8fafc;            /* Texto claro */
+    background-color: #0f172a; 
+    color: #f8fafc;           
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -19,9 +16,6 @@ body {
     padding: 20px;
 }
 
-/* ==========================================================================
-   2. CABEÇALHO
-   ========================================================================== */
 .cabecalho {
     text-align: center;
     margin-bottom: 40px;
@@ -31,14 +25,11 @@ body {
     font-size: 1.8rem;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #cbd5e1; /* Cinza claro premium */
-    border-bottom: 3px solid #3b82f6; /* Linha azul de destaque */
+    color: #cbd5e1;
+    border-bottom: 3px solid #3b82f6; 
     padding-bottom: 10px;
 }
 
-/* ==========================================================================
-   3. CARD DO PAINEL (LAYOUT LADO A LADO)
-   ========================================================================== */
 .quadro_sensores {
     display: flex;
     gap: 30px;
@@ -47,10 +38,9 @@ body {
     max-width: 600px;
 }
 
-/* Estilo base para ambos os blocos de sensores */
 .quadro_temp, .quadro_umid {
     flex: 1;
-    background-color: #1e293b; /* Fundo do card (Slate 800) */
+    background-color: #1e293b; 
     border: 1px solid #334155;
     border-radius: 12px;
     padding: 30px;
@@ -59,32 +49,25 @@ body {
     transition: transform 0.3s ease;
 }
 
-/* Efeito visual ao passar o rato nos blocos */
 .quadro_temp:hover, .quadro_umid:hover {
     transform: translateY(-5px);
 }
 
-/* Subtítulos (TEMPERATURA / UMIDADE) */
 .quadro_temp h1:not([id]), .quadro_umid h1:not([id]), .quadro_button h1 {
     font-size: 0.9rem;
     letter-spacing: 1.5px;
-    color: #94a3b8; /* Cinza médio */
+    color: #94a3b8; 
     margin-bottom: 15px;
     font-weight: 600;
 }
 
-/* ==========================================================================
-   4. DESTAQUE DOS VALORES DOS SENSORES (IDs)
-   ========================================================================== */
-/* Número da Temperatura (Laranja/Vermelho para calor) */
 #tagTemperatura {
     font-size: 3.5rem;
-    color: #f97316; /* Laranja vivo */
+    color: #f97316; 
     font-weight: 800;
     text-shadow: 0 0 10px rgba(249, 115, 22, 0.2);
 }
 
-/* Sufixo para a temperatura parecer real */
 #tagTemperatura::after {
     content: "°C";
     font-size: 1.5rem;
@@ -92,15 +75,13 @@ body {
     color: #64748b;
 }
 
-/* Número da Umidade (Azul para água/humidade) */
 #tagUmidade {
     font-size: 3.5rem;
-    color: #38bdf8; /* Azul ciano brilhante */
+    color: #38bdf8; 
     font-weight: 800;
     text-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
 }
 
-/* Sufixo para a umidade */
 #tagUmidade::after {
     content: "%";
     font-size: 1.5rem;
@@ -108,27 +89,21 @@ body {
     color: #64748b;
 }
 
-/* Tratamento para o estado "undefined" ou vazio antes de carregar */
 #tagTemperatura:empty::before, #tagUmidade:empty::before {
     content: "--";
     color: #475569;
 }
 
-/* ==========================================================================
-   5. BOTÃO ATUALIZAR
-   ========================================================================== */
 .quadro_button {
     text-align: center;
 }
 
-/* Esconde o texto duplicado "UMIDADE" que estava no bloco do botão se necessário, 
-   ou estiliza se quiser mantê-lo ali */
 .quadro_button h1 {
-    display: none; /* Escondido para evitar duplicados, ajuste conforme o seu HTML final */
+    display: none;
 }
 
 #botaoAtualizar {
-    background-color: #2563eb; /* Azul Royal */
+    background-color: #2563eb; 
     color: #ffffff;
     font-size: 1rem;
     font-weight: 700;
@@ -141,13 +116,12 @@ body {
     transition: all 0.2s ease;
 }
 
-/* Efeitos de interação do botão */
 #botaoAtualizar:hover {
-    background-color: #1d4ed8; /* Azul mais escuro no hover */
+    background-color: #1d4ed8; 
     box-shadow: 0 6px 12px -1px rgba(37, 99, 235, 0.4);
     transform: scale(1.03);
 }
 
 #botaoAtualizar:active {
-    transform: scale(0.98); /* Efeito de clique físico */
+    transform: scale(0.98);
 }

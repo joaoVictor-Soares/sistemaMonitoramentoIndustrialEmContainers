@@ -4,6 +4,7 @@ import psycopg2
 import os
 import requests
 from psycopg2.extras import RealDictCursor
+import time
 
 app = Flask(__name__)
 CORS(app)
@@ -27,6 +28,7 @@ def conectar():
         password=DB_PASSWORD,
         port=DB_PORT,
     )
+    time.sleep(3)
 
 def iniciar_banco():
     """ INICIA O BANCO CASO NÃO EXISTA """

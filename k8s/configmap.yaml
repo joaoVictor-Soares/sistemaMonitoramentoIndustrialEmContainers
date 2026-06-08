@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: monitoramento-industrial
+data:
+  POSTGRES_DB: "sensores_db"
+  POSTGRES_USER: "user_db"
+  DB_PORT: "5432"
